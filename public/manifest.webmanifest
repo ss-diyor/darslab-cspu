@@ -1,0 +1,16 @@
+{
+  "name": "DarsLab Open — Taʼlimiy Metodlar va Oʻyinlar",
+  "short_name": "DarsLab Open",
+  "description": "Ochiq manbali pedagogik metodik qoʻllanmalar, jonli online dars oʻyinlari va A4 oflayn tarqatma materiallar.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F6F5F0",
+  "theme_color": "#1D3557",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

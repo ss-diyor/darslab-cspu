@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f6f5f0;
+  --bg-sheet: #ffffff;
+  --bg-subtle: #efede6;
+  --bg-hover: #e4e1d7;
+  --bg-inset: #f2f0ea;
+  --ink-primary: #181a1f;
+  --ink-secondary: #4e5563;
+  --ink-muted: #767d8a;
+  --accent: #1d3557;
+  --accent-hover: #142742;
+  --accent-text: #1d3557;
+  --accent-wash: #e7eef6;
+  --emerald: #17a673;
+  --emerald-wash: #e4f4ed;
+  --emerald-ink: #146c4d;
+  --amber: #d98d0b;
+  --amber-wash: #fbf1d8;
+  --amber-ink: #8a5b08;
+  --crimson: #e8453c;
+  --crimson-wash: #fbe9e8;
+  --crimson-ink: #9f2722;
+  --sheet-shadow: 0 1px 3px rgba(24, 26, 31, 0.04), 0 10px 28px rgba(24, 26, 31, 0.045);
+  --elevated-shadow: 0 14px 36px rgba(24, 26, 31, 0.09), 0 3px 8px rgba(24, 26, 31, 0.04);
+}
+
+html.dark {
+  --bg-canvas: #101319;
+  --bg-sheet: #181d26;
+  --bg-subtle: #222936;
+  --bg-hover: #2c3546;
+  --bg-inset: #1d2430;
+  --ink-primary: #f1efe9;
+  --ink-secondary: #bcc3d1;
+  --ink-muted: #8691a4;
+  --accent: #4c82c3;
+  --accent-hover: #5e92d1;
+  --accent-text: #95bef2;
+  --accent-wash: #1b2c42;
+  --emerald-wash: #143228;
+  --emerald-ink: #6ee0b3;
+  --amber-wash: #332711;
+  --amber-ink: #f7c75b;
+  --crimson-wash: #381d1d;
+  --crimson-ink: #f59792;
+  --sheet-shadow: 0 2px 6px rgba(0, 0, 0, 0.34), 0 14px 32px rgba(0, 0, 0, 0.28);
+  --elevated-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+@layer base {
+  html {
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, .font-academic {
+    font-family: 'Source Serif 4', Georgia, Cambria, serif;
+    letter-spacing: -0.015em;
+  }
+
+  code, pre, .font-mono-tabular {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button, input, textarea, select {
+    border: none;
+    outline: none;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  a:focus-visible {
+    box-shadow: 0 0 0 2.5px var(--accent);
+  }
+}
+
+.sheet {
+  background-color: var(--bg-sheet);
+  box-shadow: var(--sheet-shadow);
+}
+
+.sheet-elevated {
+  background-color: var(--bg-sheet);
+  box-shadow: var(--elevated-shadow);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+}
+
+.surface-inset {
+  background-color: var(--bg-inset);
+}
+
+.field-input {
+  width: 100%;
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.field-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.field-input:hover {
+  background-color: var(--bg-hover);
+}
+
+.field-input:focus {
+  background-color: var(--bg-sheet);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 100ms ease, opacity 140ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-hover);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background-color: transparent;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+}
+
+/* Dark theme automatic tonal remap for utility classes */
+html.dark .bg-\[\#F6F5F0\] { background-color: var(--bg-canvas); }
+html.dark .bg-\[\#FFFFFF\] { background-color: var(--bg-sheet); }
+html.dark .bg-\[\#EFEDE6\] { background-color: var(--bg-subtle); }
+html.dark .bg-\[\#F2F0EA\] { background-color: var(--bg-inset); }
+html.dark .bg-\[\#E5E2D9\] { background-color: var(--bg-hover); }
+html.dark .bg-\[\#E7EEF6\] { background-color: var(--accent-wash); }
+html.dark .bg-\[\#E4F4ED\] { background-color: var(--emerald-wash); }
+html.dark .bg-\[\#FBF1D8\] { background-color: var(--amber-wash); }
+html.dark .bg-\[\#FBE9E8\] { background-color: var(--crimson-wash); }
+html.dark .bg-\[\#1D3557\] { background-color: var(--accent); }
+
+html.dark .text-\[\#181A1F\] { color: var(--ink-primary); }
+html.dark .text-\[\#4E5563\] { color: var(--ink-secondary); }
+html.dark .text-\[\#767D8A\] { color: var(--ink-muted); }
+html.dark .text-\[\#1D3557\] { color: var(--accent-text); }
+html.dark .text-\[\#146C4D\] { color: var(--emerald-ink); }
+html.dark .text-\[\#8A5B08\] { color: var(--amber-ink); }
+html.dark .text-\[\#9F2722\] { color: var(--crimson-ink); }
+
+html.dark .hover\:bg-\[\#E5E2D9\]:hover { background-color: var(--bg-hover); }
+html.dark .hover\:bg-\[\#EFEDE6\]:hover { background-color: var(--bg-subtle); }
+html.dark .hover\:text-\[\#181A1F\]:hover { color: var(--ink-primary); }
+
+/* Tactile card pop & flip animations */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-pop {
+  animation: pop-in 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* ============================================================================
+   A4 Offline Print Kit Styling (clean ink-saving classroom handouts)
+   ============================================================================ */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+
+  html, body {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet {
+    background-color: #ffffff !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .print-break-before {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
